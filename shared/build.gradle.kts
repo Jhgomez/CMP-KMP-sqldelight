@@ -15,15 +15,15 @@ sqldelight {
             packageName.set("com.demo.websharedsql.hockey")
             // if not set it defaults to an "old" version(3.18) of sqlite dialect, you can use
             // other dialects like, postgres, MySql, etc
-//            dialect(libs.cashapp.sqldelight.dialect)
+            dialect("app.cash.sqldelight:sqlite-3-38-dialect:2.3.2")
 
             generateAsync.set(true)
 
 
 //            schemaOutputDirectory = file("src/main/sqldelight/migrations")
 
-//            deriveSchemaFromMigrations = false
-//            treatNullAsUnknownForEquality = true
+            deriveSchemaFromMigrations = false
+            treatNullAsUnknownForEquality = true
 //            generateAsync = true
         }
     }
@@ -59,16 +59,12 @@ kotlin {
         jsMain.dependencies {
             implementation(libs.wrappers.browser)
             implementation("app.cash.sqldelight:web-worker-driver:2.3.2")
+            implementation(npm("@cashapp/sqldelight-sqljs-worker", "2.3.2"))
             implementation("app.cash.sqldelight:primitive-adapters:2.3.2")
             implementation("org.jetbrains.kotlinx:kotlinx-html-js:0.12.0")
             implementation(devNpm("copy-webpack-plugin", "9.1.0"))
             implementation(npm("dateformat", "3.0.3"))
-//            implementation(npm("sql.js", "1.8.0"))
-
-
-            val sqljsWorker = File("${rootDir.path}/sqljs")
-            implementation(npm("@cashapp/sqldelight-sqljs-worker", sqljsWorker))
-
+            implementation(npm("sql.js", "1.8.0"))
         }
     }
 }

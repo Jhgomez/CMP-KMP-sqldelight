@@ -39,8 +39,8 @@ kotlin {
     @OptIn(ExperimentalWasmDsl::class)
     wasmJs {
         browser()
-        binaries.executable()
-        useCommonJs()
+//        binaries.executable()
+//        useCommonJs()
     }
 
     

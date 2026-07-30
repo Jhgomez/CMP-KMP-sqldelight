@@ -23,7 +23,7 @@ private fun createWorker(): Worker =
 
 val worker: Worker = createWorker()
 
-actual suspend fun initDb() {
+actual suspend fun initDb(): HockeyDb {
     val driver: SqlDriver = WebWorkerDriver(worker)
 
     HockeyDb.Schema.create(driver).await()
@@ -44,4 +44,6 @@ actual suspend fun initDb() {
     )
 
     seedData(db)
+
+    return db
 }

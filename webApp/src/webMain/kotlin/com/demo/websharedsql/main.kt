@@ -5,9 +5,9 @@ import androidx.compose.ui.window.ComposeViewport
 
 @OptIn(ExperimentalComposeUiApi::class)
 suspend fun main() {
-    initDb()
+    val db = initDb()
 
     ComposeViewport {
-        App()
+        App(db)
     }
 }

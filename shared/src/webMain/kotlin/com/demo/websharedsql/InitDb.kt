@@ -6,7 +6,7 @@ import com.demo.websharedsql.data.PlayerVals
 import kotlinx.datetime.LocalDate
 
 
-expect suspend fun initDb()
+expect suspend fun initDb(): HockeyDb
 
 internal suspend fun seedData(db: HockeyDb) = db.apply {
     // Seed data time!

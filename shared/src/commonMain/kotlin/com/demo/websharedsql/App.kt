@@ -14,14 +14,14 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import com.demo.com.demo.websharedsql.hockey.HockeyDb
 import org.jetbrains.compose.resources.painterResource
 
 import websharedsql.shared.generated.resources.Res
 import websharedsql.shared.generated.resources.compose_multiplatform
 
 @Composable
-@Preview
-fun App() {
+fun App(db: HockeyDb) {
     MaterialTheme {
         var showContent by remember { mutableStateOf(false) }
         Column(

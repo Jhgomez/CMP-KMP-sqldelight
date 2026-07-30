@@ -58,6 +58,7 @@ kotlin {
             implementation("app.cash.sqldelight:primitive-adapters:2.3.2")
         }
 
+        // it is important to add the webpack configuration directoy in all modules involved in packing web targets
         webMain.dependencies {
             implementation("app.cash.sqldelight:web-worker-driver:2.3.2")
             implementation(npm("@cashapp/sqldelight-sqljs-worker", "2.3.2"))

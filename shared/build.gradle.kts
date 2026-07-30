@@ -12,7 +12,7 @@ sqldelight {
         register("HockeyDb") {
             // this package name has to mimic the directory struture where you will declare your
             // tables/db schemas
-            packageName.set("com.demo.websharedsql.hockey")
+            packageName.set("com.demo.com.demo.websharedsql.hockey")
             // if not set it defaults to an "old" version(3.18) of sqlite dialect, you can use
             // other dialects like, postgres, MySql, etc
             dialect("app.cash.sqldelight:sqlite-3-38-dialect:2.3.2")
@@ -36,12 +36,12 @@ kotlin {
         useCommonJs()
     }
 
-//    @OptIn(ExperimentalWasmDsl::class)
-//    wasmJs {
-//        browser()
-//        binaries.executable()
-//        useCommonJs()
-//    }
+    @OptIn(ExperimentalWasmDsl::class)
+    wasmJs {
+        browser()
+        binaries.executable()
+        useCommonJs()
+    }
 
     
     sourceSets {
@@ -54,17 +54,27 @@ kotlin {
             implementation(libs.compose.uiToolingPreview)
             implementation(libs.androidx.lifecycle.viewmodelCompose)
             implementation(libs.androidx.lifecycle.runtimeCompose)
+
+            implementation("org.jetbrains.kotlinx:kotlinx-datetime:0.8.0")
+
+            implementation("app.cash.sqldelight:runtime:2.3.2")
+            implementation("app.cash.sqldelight:coroutines-extensions:2.3.2")
+            implementation("app.cash.sqldelight:primitive-adapters:2.3.2")
         }
 
-        jsMain.dependencies {
-            implementation(libs.wrappers.browser)
+        webMain.dependencies {
             implementation("app.cash.sqldelight:web-worker-driver:2.3.2")
             implementation(npm("@cashapp/sqldelight-sqljs-worker", "2.3.2"))
             implementation("app.cash.sqldelight:primitive-adapters:2.3.2")
-            implementation("org.jetbrains.kotlinx:kotlinx-html-js:0.12.0")
             implementation(devNpm("copy-webpack-plugin", "9.1.0"))
             implementation(npm("dateformat", "3.0.3"))
             implementation(npm("sql.js", "1.8.0"))
         }
+
+        jsMain.dependencies {
+            implementation(libs.wrappers.browser)
+            implementation("org.jetbrains.kotlinx:kotlinx-html-js:0.12.0")
+        }
+
     }
 }

@@ -19,12 +19,8 @@ sqldelight {
 
             generateAsync.set(true)
 
-
-//            schemaOutputDirectory = file("src/main/sqldelight/migrations")
-
             deriveSchemaFromMigrations = false
             treatNullAsUnknownForEquality = true
-//            generateAsync = true
         }
     }
 }
@@ -39,7 +35,7 @@ kotlin {
     @OptIn(ExperimentalWasmDsl::class)
     wasmJs {
         browser()
-//        binaries.executable()
+        binaries.executable()
 //        useCommonJs()
     }
 

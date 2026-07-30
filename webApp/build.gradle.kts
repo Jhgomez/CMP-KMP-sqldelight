@@ -17,7 +17,7 @@ kotlin {
     wasmJs {
         browser()
         binaries.executable()
-//        useCommonJs()
+        useCommonJs()
     }
 
     sourceSets {

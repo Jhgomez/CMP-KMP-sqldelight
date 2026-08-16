@@ -23,8 +23,7 @@ VALUES (?, ?, ?, (SELECT id FROM team WHERE name = ?), ?, ?, ?, ?, ?);
 
 selectAll:
 SELECT *
-FROM player
-JOIN team ON player.team = team.id;
+FROM player;
 
 forTeam:
 SELECT first_name, last_name, CAST (number AS TEXT), team.name AS teamName

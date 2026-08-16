@@ -1,7 +1,6 @@
 package com.demo.websharedsql
 
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -18,6 +17,10 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
 import app.cash.sqldelight.coroutines.asFlow
 import app.cash.sqldelight.coroutines.mapToList
 import com.demo.com.demo.websharedsql.hockey.HockeyDb
@@ -30,37 +33,89 @@ fun App(db: HockeyDb) {
     val scope = rememberCoroutineScope { Dispatchers.Default }
     var teams = rememberSaveable() { emptyList<Team>() }
 
-    scope.launch {
-        db.teamQueries.selectAll().asFlow().mapToList(scope.coroutineContext)
-            .collect { teamsResponse ->
-                teams = teamsResponse
-            }
+//    can I filter out the keys I'm from the existing fallback, removing duplicates so only my keys  are
+    val customFactory = viewModelFactory {
+        initializer {
+            MainVm(db)
+        }
     }
 
+    val vm: MainVm = viewModel(factory = customFactory)
+
+//    scope.launch {
+//        db.teamQueries.selectAll().asFlow().mapToList(scope.coroutineContext)
+//            .collect { teamsResponse ->
+//                teams = teamsResponse
+//            }
+//    }
+
     MaterialTheme {
-        var showContent by remember { mutableStateOf(false) }
         Column(
             modifier = Modifier
                 .background(MaterialTheme.colorScheme.primaryContainer)
-                .safeContentPadding()
+//                .safeContentPadding()
                 .fillMaxSize(),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Button(onClick = { showContent = !showContent }) {
-                Text("Click me!")
+            val state = vm.uiState.collectAsStateWithLifecycle()
+
+            Button(onClick = {
+                scope.launch {
+                    vm.addTeamOne()
+                }
+            }) {
+                Text("Add team one")
             }
-            AnimatedVisibility(showContent) {
+
+            Button(onClick = {
+                scope.launch {
+                    vm.addTeamTwo()
+                }
+            }) {
+                Text("Add team two")
+            }
+
+            Button(onClick = {
+                scope.launch {
+                    vm.addPlayersOne()
+                }
+            }) {
+                Text("Add players one")
+            }
+
+            Button(onClick = {
+                scope.launch {
+                    vm.addPlayersTwo()
+                }
+            }) {
+                Text("Add players two")
+            }
+
+
+            AnimatedVisibility(state.value.shouldShow) {
 
                 LazyColumn (
                     modifier = Modifier.fillMaxWidth(),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    items(
-                        items = teams,
-                        key = Team::id
-                    ) { team ->
-                        Text(team.toString())
+
+                    if (!state.value.teams.isNullOrEmpty()) {
+                        item {
+                            Text("Teams")
+                        }
+
+                        items(items = state.value.teams!!) {
+                            Text(it.toString())
+                        }
+                    } else if (!state.value.players.isNullOrEmpty()) {
+                        item {
+                            Text("Teams")
+                        }
+
+                        items(items = state.value.teams!!) {
+                            Text(it.toString())
+                        }
                     }
                 }
             }

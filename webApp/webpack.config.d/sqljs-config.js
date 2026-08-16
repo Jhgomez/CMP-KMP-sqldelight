@@ -18,6 +18,8 @@ config.plugins.push(
 );
 
 
+// https://gist.github.com/karlrwjohnson/a631cbda6b2fb316bc0a9f37156eae5d about webpack
+
 // found in sqljs git hub example
 //config.resolve = {
 //  fallback: {

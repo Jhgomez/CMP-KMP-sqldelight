@@ -108,12 +108,14 @@ fun App(db: HockeyDb) {
                         items(items = state.value.teams!!) {
                             Text(it.toString())
                         }
-                    } else if (!state.value.players.isNullOrEmpty()) {
+                    }
+
+                    if (!state.value.players.isNullOrEmpty()) {
                         item {
-                            Text("Teams")
+                            Text("Players")
                         }
 
-                        items(items = state.value.teams!!) {
+                        items(items = state.value.players!!) {
                             Text(it.toString())
                         }
                     }

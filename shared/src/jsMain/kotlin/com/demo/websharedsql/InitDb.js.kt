@@ -35,7 +35,5 @@ actual suspend fun initDb(): HockeyDb {
         ),
     )
 
-    seedData(db)
-
     return db
 }

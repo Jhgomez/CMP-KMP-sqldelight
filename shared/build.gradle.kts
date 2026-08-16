@@ -56,6 +56,12 @@ kotlin {
             implementation("app.cash.sqldelight:runtime:2.3.2")
             implementation("app.cash.sqldelight:coroutines-extensions:2.3.2")
             implementation("app.cash.sqldelight:primitive-adapters:2.3.2")
+
+            implementation(libs.coil.compose)
+            implementation(libs.coil.ktor)
+            implementation(libs.coil.cache.control)
+            implementation(libs.ktor.client.cio.engine)
+
         }
 
         // it is important to add the webpack configuration directoy in all modules involved in packing web targets
